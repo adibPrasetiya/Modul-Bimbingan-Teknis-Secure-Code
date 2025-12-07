@@ -57,12 +57,11 @@ export const authMiddleware = async (req, res, next) => {
       return errorResponse(res, 'Session tidak ditemukan. Silakan login kembali.', 401);
     }
 
-    // ✅ Check 2: Session must be active (not logged out)
-    if (!session.isActive) {
+    // ✅ Check 2: Session must be valid (not logged out)
+    if (!session.isValid) {
       logger.warn('Session already logged out', {
         userId: decoded.userId,
-        sessionId: decoded.sessionId,
-        loggedOutAt: session.loggedOutAt
+        sessionId: decoded.sessionId
       });
       return errorResponse(res, 'Session sudah tidak aktif. Silakan login kembali.', 401);
     }
@@ -79,8 +78,7 @@ export const authMiddleware = async (req, res, next) => {
       await prisma.session.update({
         where: { id: session.id },
         data: {
-          isActive: false,
-          loggedOutAt: new Date()
+          isValid: false
         }
       });
 

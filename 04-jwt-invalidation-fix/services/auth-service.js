@@ -199,16 +199,15 @@ const login = async (credentials, ipAddress, userAgent) => {
  */
 const logout = async (userId, sessionId, ipAddress, userAgent) => {
   // ✅ FIX: Invalidate session
-  // Option 1: Set isActive = false (soft delete)
+  // Option 1: Set isValid = false (soft delete)
   await prisma.session.updateMany({
     where: {
       id: sessionId,
       userId: userId,
-      isActive: true
+      isValid: true
     },
     data: {
-      isActive: false,
-      loggedOutAt: new Date()
+      isValid: false
     }
   });
 
