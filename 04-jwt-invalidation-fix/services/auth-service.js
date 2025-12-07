@@ -129,6 +129,11 @@ const login = async (credentials, ipAddress, userAgent) => {
     data: { lastLoginAt: new Date() }
   });
 
+  // ✅ Delete old session if exists (enforce single session per user)
+  await prisma.session.deleteMany({
+    where: { userId: user.id }
+  });
+
   // Create session in database
   const session = await prisma.session.create({
     data: {
@@ -237,50 +242,6 @@ const logout = async (userId, sessionId, ipAddress, userAgent) => {
 };
 
 /**
- * Logout all sessions (logout from all devices)
- * ✅ NEW FEATURE: Invalidate all user sessions
- *
- * @param {number} userId - User ID
- * @param {string} ipAddress - User IP address
- * @param {string} userAgent - User agent string
- * @returns {Promise<Object>} Success message with count
- */
-const logoutAll = async (userId, ipAddress, userAgent) => {
-  // ✅ Invalidate all active sessions for this user
-  const result = await prisma.session.updateMany({
-    where: {
-      userId: userId,
-      isActive: true
-    },
-    data: {
-      isActive: false,
-      loggedOutAt: new Date()
-    }
-  });
-
-  // Create activity log
-  await prisma.activityLog.create({
-    data: {
-      userId,
-      action: 'LOGOUT_ALL',
-      description: `User logged out from all devices (${result.count} sessions)`,
-      ipAddress,
-      userAgent
-    }
-  });
-
-  logger.info('User logged out from all devices', {
-    userId,
-    sessionsInvalidated: result.count
-  });
-
-  return {
-    message: 'Logout dari semua device berhasil',
-    sessionsInvalidated: result.count
-  };
-};
-
-/**
  * Get current user profile
  * @param {number} userId - User ID from JWT
  * @returns {Promise<Object>} User data
@@ -316,6 +277,5 @@ export default {
   register,
   login,
   logout,
-  logoutAll,
   getCurrentUser
 };

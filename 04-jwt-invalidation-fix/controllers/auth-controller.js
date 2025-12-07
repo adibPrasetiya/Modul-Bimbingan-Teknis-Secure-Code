@@ -56,25 +56,6 @@ const logout = async (req, res, next) => {
 };
 
 /**
- * Logout from all devices
- * DELETE /auth/logout-all
- * ✅ NEW FEATURE: Logout from all sessions
- */
-const logoutAll = async (req, res, next) => {
-  try {
-    const userId = req.user.userId;
-    const ipAddress = req.ip || req.connection.remoteAddress;
-    const userAgent = req.headers['user-agent'] || 'Unknown';
-
-    const result = await authService.logoutAll(userId, ipAddress, userAgent);
-
-    return successResponse(res, result, 'Logout dari semua device berhasil');
-  } catch (error) {
-    next(error);
-  }
-};
-
-/**
  * Get current user
  * GET /auth/me
  */
@@ -93,6 +74,5 @@ export default {
   register,
   login,
   logout,
-  logoutAll,
   getCurrentUser
 };

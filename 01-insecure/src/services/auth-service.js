@@ -132,6 +132,11 @@ const login = async (credentials, ipAddress, userAgent) => {
     data: { lastLoginAt: new Date() }
   });
 
+  // ✅ Delete old session if exists (enforce single session per user)
+  await prisma.session.deleteMany({
+    where: { userId: user.id }
+  });
+
   // Create session in database
   const session = await prisma.session.create({
     data: {

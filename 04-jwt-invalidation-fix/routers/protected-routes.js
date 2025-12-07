@@ -15,16 +15,9 @@ const router = express.Router();
  * @desc    Logout user (invalidate current session)
  * @access  Private
  * ✅ FIXED: Session properly invalidated
+ * ⚠️ NOTE: With single session per user, logout invalidates the only session
  */
 router.delete("/auth/logout", authController.logout);
-
-/**
- * @route   DELETE /auth/logout-all
- * @desc    Logout user from all devices (invalidate all sessions)
- * @access  Private
- * ✅ NEW FEATURE: Logout from all devices
- */
-router.delete("/auth/logout-all", authController.logoutAll);
 
 /**
  * @route   GET /auth/me

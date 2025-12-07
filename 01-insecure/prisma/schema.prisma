@@ -41,15 +41,16 @@ model User {
 
   // Relations
   activityLogs  ActivityLog[]
-  sessions      Session[]
+  session       Session?
 
   @@map("users")
 }
 
 // Session Model - untuk JWT invalidation
+// ✅ One-to-One relation: 1 user hanya bisa punya 1 session
 model Session {
   id          String    @id @default(uuid()) @db.VarChar(36)
-  userId      Int
+  userId      Int       @unique
   token       String    @db.Text
   ipAddress   String    @db.VarChar(50)
   userAgent   String?   @db.Text
@@ -60,7 +61,6 @@ model Session {
   // Relations
   user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@index([userId])
   @@index([isValid])
   @@index([expiresAt])
   @@map("sessions")
