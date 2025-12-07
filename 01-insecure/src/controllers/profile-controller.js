@@ -6,7 +6,7 @@ import { successResponse, errorResponse } from "../utils/response.js";
 /**
  * Get user profile by userId
  * GET /api/profile/:userId
- * ⚠️ VULNERABILITY #1: IDOR
+ * ⚠️ VULNERABILITY #1: IDOR (DEMO)
  */
 const getProfile = async (req, res, next) => {
   try {
@@ -25,7 +25,7 @@ const getProfile = async (req, res, next) => {
  * Update user profile
  * PUT /api/profile/:userId
  * ⚠️ VULNERABILITY #2: MASS ASSIGNMENT
- * ✅ IDOR sudah diperbaiki
+ * ⚠️ VULNERABILITY #1: IDOR (TASK TO PESERTA)
  */
 const updateProfile = async (req, res, next) => {
   try {
@@ -51,7 +51,6 @@ const updateProfile = async (req, res, next) => {
  * Upload avatar
  * POST /api/profile/avatar
  * ⚠️ VULNERABILITY #4: INSECURE FILE UPLOAD
- * ✅ IDOR sudah diperbaiki - hanya bisa upload avatar sendiri
  */
 const uploadAvatar = async (req, res, next) => {
   try {
@@ -67,7 +66,6 @@ const uploadAvatar = async (req, res, next) => {
 
     const avatarPath = `/uploads/${req.file.filename}`;
 
-    // ✅ FIX IDOR: Hanya upload untuk user sendiri
     const updatedUser = await profileService.updateAvatar(
       requestUserId, // Upload untuk diri sendiri
       avatarPath

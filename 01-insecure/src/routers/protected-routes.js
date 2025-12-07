@@ -36,7 +36,7 @@ router.get("/auth/me", authController.getCurrentUser);
  * @route   GET /api/profile/:userId
  * @desc    Get user profile by userId
  * @access  Private
- * ⚠️ VULNERABILITY #1: IDOR - User bisa lihat profile siapapun
+ * ⚠️ VULNERABILITY #1: IDOR - User bisa lihat profile siapapun (DEMO)
  */
 router.get("/profile/:userId", profileController.getProfile);
 
@@ -45,6 +45,7 @@ router.get("/profile/:userId", profileController.getProfile);
  * @desc    Update user profile
  * @access  Private
  * ⚠️ VULNERABILITY #2: MASS ASSIGNMENT - User bisa set role, salary, dll
+ * ⚠️ VULNERABILITY #1: IDOR - User bisa lihat profile siapapun (TASK TO PESERTA)
  */
 router.put("/profile/:userId", profileController.updateProfile);
 

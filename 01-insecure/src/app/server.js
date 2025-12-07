@@ -8,8 +8,8 @@ import { fileURLToPath } from "url";
 import publicRoutes from "../routers/public-routes.js";
 import protectedRoutes from "../routers/protected-routes.js";
 import { authMiddleware } from "../middlewares/auth-middleware.js";
-import { requestLoggerMiddleware } from "../middlewares/request-logger.middleware.js";
-import { notFoundMiddleware } from "../middlewares/not-found.middleware.js";
+import { requestLoggerMiddleware } from "../middlewares/request-logger-middleware.js";
+import { notFoundMiddleware } from "../middlewares/notfound-middleware.js";
 import { errorMiddleware } from "../middlewares/error-middleware.js";
 
 // Get __dirname equivalent in ES modules
@@ -43,8 +43,8 @@ app.use(requestLoggerMiddleware);
 
 // Serve static files (uploaded avatars)
 // ⚠️ VULNERABILITY: No authentication, public file access, directory listing
-const uploadsPath = path.join(__dirname, '../../uploads');
-app.use('/uploads', express.static(uploadsPath));
+const uploadsPath = path.join(__dirname, "../../uploads");
+app.use("/uploads", express.static(uploadsPath));
 
 // ============================================
 // ROUTES
