@@ -1,0 +1,9 @@
+node_modules
+package-lock.json
+.env
+
+DEPLOYMENT.md
+FIXES_SUMMARY.md
+
+01-insecure/logs/app.log
+01-insecure/logs/error.log

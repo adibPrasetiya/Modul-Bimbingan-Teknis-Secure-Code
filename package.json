@@ -1,0 +1,44 @@
+{
+  "name": "dev-profile-manajemen-api",
+  "version": "1.0.0",
+  "description": "API manajemen profile untuk bimtek secure coding di DJKN",
+  "type": "module",
+  "main": "01-insecure/src/main.js",
+  "scripts": {
+    "dev": "nodemon 01-insecure/src/main.js",
+    "start": "node 01-insecure/src/main.js",
+    "prisma:generate": "prisma generate --schema=./01-insecure/prisma/schema.prisma",
+    "prisma:migrate": "prisma migrate dev --schema=./01-insecure/prisma/schema.prisma",
+    "prisma:studio": "prisma studio --schema=./01-insecure/prisma/schema.prisma",
+    "prisma:seed": "node 01-insecure/prisma/seed.js"
+  },
+  "keywords": [
+    "NodeJS",
+    "MySQL",
+    "Prisma",
+    "Bcrypt",
+    "JWT",
+    "Secure Coding",
+    "OWASP"
+  ],
+  "author": "Muhammad Adib Prasetiya Aji",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^6.2.0",
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^5.2.1",
+    "joi": "^17.13.3",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.5",
+    "uuid": "^11.0.3",
+    "winston": "^3.17.0",
+    "winston-daily-rotate-file": "^5.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11",
+    "prisma": "^6.2.0"
+  }
+}
