@@ -5,5 +5,7 @@ package-lock.json
 DEPLOYMENT.md
 FIXES_SUMMARY.md
 
-01-insecure/logs/app.log
-01-insecure/logs/error.log
+# Ignore all log files and directories
+01-insecure/logs/
+**/logs/
+*.log
