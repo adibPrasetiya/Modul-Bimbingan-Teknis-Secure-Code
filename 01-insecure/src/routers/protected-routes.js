@@ -6,6 +6,7 @@ import authController from "../controllers/auth-controller.js";
 import profileController from "../controllers/profile-controller.js";
 import userController from "../controllers/user-controller.js";
 import { uploadAvatar } from "../middlewares/upload-middleware.js";
+import { checkOwnership } from "../middlewares/authorization-middleware.js";
 
 const router = express.Router();
 
@@ -38,7 +39,7 @@ router.get("/auth/me", authController.getCurrentUser);
  * @access  Private
  * ⚠️ VULNERABILITY #1: IDOR - User bisa lihat profile siapapun (DEMO)
  */
-router.get("/profile/:userId", profileController.getProfile);
+router.get("/profile/:userId", checkOwnership(), profileController.getProfile);
 
 /**
  * @route   PUT /api/profile/:userId
@@ -47,7 +48,11 @@ router.get("/profile/:userId", profileController.getProfile);
  * ⚠️ VULNERABILITY #2: MASS ASSIGNMENT - User bisa set role, salary, dll
  * ⚠️ VULNERABILITY #1: IDOR - User bisa lihat profile siapapun (TASK TO PESERTA)
  */
-router.put("/profile/:userId", profileController.updateProfile);
+router.put(
+  "/profile/:userId",
+  checkOwnership(),
+  profileController.updateProfile
+);
 
 /**
  * @route   POST /api/profile/avatar

@@ -767,3 +767,27 @@
 {"level":"debug","message":"Token verified","sessionId":"72e4910e-97b6-4ea2-8349-7972ab5a599f","timestamp":"2025-12-07 15:56:23","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsInVzZXJuYW1lIjoidXNlcjIiLCJyb2xlIjoiVVNFUiIsInNlc3Npb25JZCI6IjcyZTQ5MTBlLTk3YjYtNGVhMi04MzQ5LTc5NzJhYjVhNTk5ZiIsImlhdCI6MTc2NTA5NDc0NiwiZXhwIjoxNzY1MTgxMTQ2fQ.lGuOgCn1E23pvY45NLgc3VOb27kpg8Q09gOms2hXKXU","userId":5,"username":"user2"}
 {"level":"info","message":"Update profile","requestUserId":5,"targetUserId":6,"timestamp":"2025-12-07 15:56:23","updatedFields":["fullName","bio","position","department","salary","isActive","isVerified","role","bankAccount","phone","nip","nik"]}
 {"level":"info","message":"Profile updated successfully","timestamp":"2025-12-07 15:56:23","updatedFields":["fullName","bio","position","department","salary","isActive","isVerified","role","bankAccount","phone","nip","nik"],"userId":6}
+{"level":"info","message":"==================================================","timestamp":"2025-12-07 15:58:07"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-12-07 15:58:07"}
+{"level":"info","message":"📝 Environment: development","timestamp":"2025-12-07 15:58:07"}
+{"level":"info","message":"🔗 API URL: http://localhost:3000/api","timestamp":"2025-12-07 15:58:07"}
+{"level":"info","message":"❤️  Health check: http://localhost:3000/health","timestamp":"2025-12-07 15:58:07"}
+{"level":"info","message":"==================================================","timestamp":"2025-12-07 15:58:07"}
+{"level":"info","message":"==================================================","timestamp":"2025-12-07 16:10:24"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-12-07 16:10:24"}
+{"level":"info","message":"📝 Environment: development","timestamp":"2025-12-07 16:10:24"}
+{"level":"info","message":"🔗 API URL: http://localhost:3000/api","timestamp":"2025-12-07 16:10:24"}
+{"level":"info","message":"❤️  Health check: http://localhost:3000/health","timestamp":"2025-12-07 16:10:24"}
+{"level":"info","message":"==================================================","timestamp":"2025-12-07 16:10:24"}
+{"level":"info","message":"==================================================","timestamp":"2025-12-07 16:11:16"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-12-07 16:11:16"}
+{"level":"info","message":"📝 Environment: development","timestamp":"2025-12-07 16:11:16"}
+{"level":"info","message":"🔗 API URL: http://localhost:3000/api","timestamp":"2025-12-07 16:11:16"}
+{"level":"info","message":"❤️  Health check: http://localhost:3000/health","timestamp":"2025-12-07 16:11:16"}
+{"level":"info","message":"==================================================","timestamp":"2025-12-07 16:11:16"}
+{"level":"info","message":"==================================================","timestamp":"2025-12-07 16:12:28"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-12-07 16:12:28"}
+{"level":"info","message":"📝 Environment: development","timestamp":"2025-12-07 16:12:28"}
+{"level":"info","message":"🔗 API URL: http://localhost:3000/api","timestamp":"2025-12-07 16:12:28"}
+{"level":"info","message":"❤️  Health check: http://localhost:3000/health","timestamp":"2025-12-07 16:12:28"}
+{"level":"info","message":"==================================================","timestamp":"2025-12-07 16:12:28"}
