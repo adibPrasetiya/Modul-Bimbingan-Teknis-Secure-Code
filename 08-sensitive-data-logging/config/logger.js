@@ -1,5 +1,5 @@
 // Logger Configuration - Winston
-// ✅ SECURE VERSION - With Sensitive Data Redaction
+// ✅ SECURE VERSION - With Sensitive Data Redaction (Console FIXED)
 
 import winston from "winston";
 import path from "path";
@@ -11,40 +11,59 @@ const __dirname = path.dirname(__filename);
 // ✅ WHITELIST: Field-field yang HARUS di-redact/mask
 const SENSITIVE_FIELDS = [
   // Authentication & Security
-  'password',
-  'oldPassword',
-  'newPassword',
-  'confirmPassword',
-  'token',
-  'accessToken',
-  'refreshToken',
-  'apiKey',
-  'secret',
-  'privateKey',
+  "password",
+  "oldPassword",
+  "newPassword",
+  "confirmPassword",
+  "token",
+  "accessToken",
+  "refreshToken",
+  "apiKey",
+  "secret",
+  "privateKey",
 
   // Personal Identifiable Information (PII)
-  'nik',              // Nomor Induk Kependudukan
-  'nip',              // Nomor Induk Pegawai
-  'npwp',             // Nomor Pokok Wajib Pajak
-  'salary',           // Gaji
-  'bankAccount',      // Nomor rekening
-  'creditCard',       // Nomor kartu kredit
-  'phone',            // Nomor telepon (optional, bisa di-redact)
+  "nik", // Nomor Induk Kependudukan
+  "nip", // Nomor Induk Pegawai
+  "npwp", // Nomor Pokok Wajib Pajak
+  "salary", // Gaji
+  "bankAccount", // Nomor rekening
+  "creditCard", // Nomor kartu kredit
+  "phone", // Nomor telepon (optional, bisa di-redact)
 
   // Session & Cookies
-  'sessionId',
-  'cookie',
-  'authorization',
+  "sessionId",
+  "cookie",
+  "authorization",
 
   // Other sensitive data
-  'ssn',              // Social Security Number
-  'passport',         // Nomor paspor
-  'driverLicense',    // SIM
+  "ssn", // Social Security Number
+  "passport", // Nomor paspor
+  "driverLicense", // SIM
 ];
 
 /**
- * Redact sensitive data dari object
- * Recursive function untuk handle nested objects
+ * Cek apakah sebuah key termasuk sensitive field (case-insensitive)
+ * @param {string} key
+ * @returns {boolean}
+ */
+const isSensitiveKey = (key) =>
+  SENSITIVE_FIELDS.some((field) => field.toLowerCase() === key.toLowerCase());
+
+/**
+ * Redact satu nilai sensitif berdasarkan tipenya
+ * @param {any} value
+ * @returns {string}
+ */
+const redactValue = (value) =>
+  typeof value === "string" && value.length > 2
+    ? `${value.substring(0, 2)}***[REDACTED]`
+    : "***[REDACTED]";
+
+/**
+ * Redact sensitive data dari object (recursive).
+ * Digunakan untuk NESTED value — aman membuat object baru karena
+ * nested object tidak menyimpan Symbol internal Winston.
  *
  * @param {any} data - Data yang mau di-redact
  * @returns {any} Data yang sudah di-redact
@@ -56,36 +75,21 @@ const redactSensitiveData = (data) => {
   }
 
   // Handle primitive types
-  if (typeof data !== 'object') {
+  if (typeof data !== "object") {
     return data;
   }
 
   // Handle arrays
   if (Array.isArray(data)) {
-    return data.map(item => redactSensitiveData(item));
+    return data.map((item) => redactSensitiveData(item));
   }
 
   // Handle objects
   const redacted = {};
 
   for (const [key, value] of Object.entries(data)) {
-    // Check if key is in sensitive fields (case-insensitive)
-    const isSensitive = SENSITIVE_FIELDS.some(
-      field => field.toLowerCase() === key.toLowerCase()
-    );
-
-    if (isSensitive) {
-      // Redact based on value type
-      if (typeof value === 'string') {
-        // Show first 2 chars + ***
-        redacted[key] = value.length > 2
-          ? `${value.substring(0, 2)}***[REDACTED]`
-          : '***[REDACTED]';
-      } else if (typeof value === 'number') {
-        redacted[key] = '***[REDACTED]';
-      } else {
-        redacted[key] = '***[REDACTED]';
-      }
+    if (isSensitiveKey(key)) {
+      redacted[key] = redactValue(value);
     } else {
       // Recursively redact nested objects
       redacted[key] = redactSensitiveData(value);
@@ -96,12 +100,26 @@ const redactSensitiveData = (data) => {
 };
 
 /**
- * Custom format untuk redact sensitive data
+ * Custom format untuk redact sensitive data.
+ *
+ * ⚠️ PENTING: Winston menyimpan metadata internal pada object `info`
+ * lewat Symbol (Symbol.for('level'), Symbol.for('message'),
+ * Symbol.for('splat')). Kalau kita MENGEMBALIKAN object BARU hasil
+ * `Object.entries()`, Symbol-symbol itu HILANG, sehingga transport
+ * (mis. Console) tidak tahu level log-nya dan log ikut ter-drop.
+ *
+ * Solusi: modifikasi `info` DI TEMPAT (in-place) — Symbol Winston tetap utuh,
+ * dan nested value tetap di-redact secara rekursif.
  */
 const redactFormat = winston.format((info) => {
-  // Redact semua metadata
-  const redactedInfo = redactSensitiveData(info);
-  return redactedInfo;
+  for (const key of Object.keys(info)) {
+    if (isSensitiveKey(key)) {
+      info[key] = redactValue(info[key]);
+    } else {
+      info[key] = redactSensitiveData(info[key]);
+    }
+  }
+  return info;
 });
 
 // ✅ SECURE: Logger dengan redaction
@@ -111,7 +129,7 @@ const logger = winston.createLogger({
     winston.format.timestamp({ format: "YYYY-MM-DD HH:mm:ss" }),
     winston.format.errors({ stack: true }),
     redactFormat(), // ✅ Redact sensitive data
-    winston.format.json()
+    winston.format.json(),
   ),
 
   transports: [
@@ -132,13 +150,13 @@ const logger = winston.createLogger({
   ],
 });
 
-// ✅ Console logging dengan redaction
+// ✅ Console logging dengan redaction (hanya di non-production)
 if (process.env.NODE_ENV !== "production") {
   logger.add(
     new winston.transports.Console({
       format: winston.format.combine(
         winston.format.colorize(),
-        redactFormat(), // ✅ Redact di console juga
+        redactFormat(), // ✅ Redact di console juga (aman & idempotent)
         winston.format.printf(({ level, message, timestamp, ...meta }) => {
           let metaStr = "";
           if (Object.keys(meta).length > 0) {
@@ -146,9 +164,9 @@ if (process.env.NODE_ENV !== "production") {
             metaStr = JSON.stringify(meta, null, 2);
           }
           return `${timestamp} [${level}]: ${message} ${metaStr}`;
-        })
+        }),
       ),
-    })
+    }),
   );
 }
 
